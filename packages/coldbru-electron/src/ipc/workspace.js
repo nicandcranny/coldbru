@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const fsExtra = require('fs-extra');
-const archiver = require('archiver');
+const { ZipArchive } = require('archiver');
 const AdmZip = require('adm-zip');
 const {
   postmanToBruno,
@@ -547,7 +547,7 @@ const registerWorkspaceIpc = (mainWindow, workspaceWatcher) => {
 
         await new Promise((resolve, reject) => {
           const output = fs.createWriteStream(filePath);
-          const archive = archiver('zip', { zlib: { level: 9 } });
+          const archive = new ZipArchive({ zlib: { level: 9 } });
 
           output.on('close', () => {
             resolve();

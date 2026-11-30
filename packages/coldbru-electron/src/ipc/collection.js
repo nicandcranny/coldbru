@@ -3,7 +3,7 @@ const fs = require('fs');
 const fsExtra = require('fs-extra');
 const os = require('os');
 const path = require('path');
-const archiver = require('archiver');
+const { ZipArchive } = require('archiver');
 const AdmZip = require('adm-zip');
 const { ipcMain, shell, dialog, app } = require('electron');
 const {
@@ -2918,7 +2918,7 @@ const registerRendererEventHandlers = (mainWindow, watcher) => {
 
         await new Promise((resolve, reject) => {
           const output = fs.createWriteStream(filePath);
-          const archive = archiver('zip', { zlib: { level: 9 } });
+          const archive = new ZipArchive({ zlib: { level: 9 } });
 
           output.on('close', () => {
             resolve();

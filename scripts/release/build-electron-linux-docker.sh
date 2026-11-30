@@ -3,7 +3,8 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
-IMAGE="${COLDBRU_LINUX_DOCKER_IMAGE:-node:22-bookworm}"
+NODE_VERSION="$(<"${REPO_ROOT}/.nvmrc")"
+IMAGE="${COLDBRU_LINUX_DOCKER_IMAGE:-node:${NODE_VERSION#v}-bookworm}"
 
 docker run --rm \
   --platform linux/amd64 \

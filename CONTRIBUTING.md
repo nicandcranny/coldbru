@@ -6,7 +6,7 @@ ColdBru is an independent fork of Bruno, with a focus on navigation, Git tooling
 
 ## Before You Start
 
-- Use Node.js 22 or the latest LTS version.
+- Use the Node.js version pinned in [`.nvmrc`](.nvmrc).
 - Install dependencies with `npm i --legacy-peer-deps`.
 - Read [CODING_STANDARDS.md](CODING_STANDARDS.md) before making larger changes.
 

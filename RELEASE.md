@@ -225,7 +225,7 @@ Fix:
 npm run release:build:linux:docker
 ```
 
-The Docker script forwards optional `COLDBRU_ELECTRON_MIRROR` and `ELECTRON_BUILDER_BINARIES_MIRROR` values into the Linux build. Use mirrors when GitHub downloads time out, for example:
+The Docker script uses the Node.js version pinned in `.nvmrc` and forwards optional `COLDBRU_ELECTRON_MIRROR` and `ELECTRON_BUILDER_BINARIES_MIRROR` values into the Linux build. Use mirrors when GitHub downloads time out, for example:
 
 ```bash
 COLDBRU_ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ \
@@ -233,10 +233,10 @@ ELECTRON_BUILDER_BINARIES_MIRROR=https://npmmirror.com/mirrors/electron-builder-
 npm run release:build:linux:docker
 ```
 
-For a cached Electron zip, set `ELECTRON_DIST` when invoking a desktop build. The builder config accepts either a zip file or unpacked distribution directory:
+For a cached Electron zip, set `ELECTRON_DIST` when invoking a desktop build. The builder config accepts a zip file or unpacked distribution directory matching the Electron version in `packages/coldbru-electron/package.json`:
 
 ```bash
-ELECTRON_DIST=/path/to/electron-v41.2.1-win32-x64.zip npm run release:build:win
+ELECTRON_DIST=/path/to/electron-v43.8.13-win32-x64.zip npm run release:build:win
 ```
 
 ### `build/v<version>/` exists but missing one artifact
@@ -274,6 +274,7 @@ That script updates only workspace package version entries.
 
 ### `scripts/release/build-electron.sh`
 
+- installs missing terminal add-ons for the selected macOS and Windows architectures using the lockfile version
 - builds web app
 - refreshes packaged `web/` directory
 - rewrites static asset paths for Electron

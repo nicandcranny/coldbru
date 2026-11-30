@@ -1,5 +1,5 @@
 {
-  "version": "1.4.1",
+  "version": "1.5.0",
   "name": "coldbru",
   "description": "Open-source API client for exploring and testing APIs",
   "homepage": "https://github.com/nicandcranny/coldbru",
@@ -30,7 +30,7 @@
   },
   "dependencies": {
     "@aws-sdk/credential-providers": "^3.1033.0",
-    "@grpc/grpc-js": "^1.13.2",
+    "@grpc/grpc-js": "^1.14.5",
     "@grpc/proto-loader": "^0.7.13",
     "@lydell/node-pty": "^1.1.0",
     "@usebruno/common": "0.20.0",
@@ -42,8 +42,8 @@
     "@usebruno/requests": "0.16.0",
     "@usebruno/schema": "0.24.0",
     "about-window": "^1.15.2",
-    "adm-zip": "^0.6.0",
-    "archiver": "^7.0.1",
+    "adm-zip": "^0.6.1",
+    "archiver": "^8.0.0",
     "aws4-axios": "^3.3.0",
     "axios": "^1.8.3",
     "axios-ntlm": "^1.4.2",
@@ -69,8 +69,8 @@
     "lodash": "^4.17.21",
     "mime-types": "^2.1.35",
     "nanoid": "3.3.18",
-    "qs": "^6.14.1",
-    "simple-git": "^3.36.0",
+    "qs": "^6.17.1",
+    "simple-git": "^4.1.0",
     "socks-proxy-agent": "^8.0.2",
     "tough-cookie": "^6.0.0",
     "uuid": "^11.1.1",
@@ -80,8 +80,8 @@
     "dmg-license": "^1.0.11"
   },
   "devDependencies": {
-    "electron": "41.10.7",
-    "electron-builder": "^26.8.1",
+    "electron": "43.8.13",
+    "electron-builder": "^26.18.1",
     "electron-devtools-installer": "^4.0.0"
   }
 }

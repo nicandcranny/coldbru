@@ -1,4 +1,5 @@
 require('dotenv').config({ path: process.env.DOTENV_PATH });
+const { devDependencies } = require('./package.json');
 
 const macIdentity
   = process.env.CSC_NAME || process.env.CSC_LINK ? undefined : '-';
@@ -12,7 +13,7 @@ const resolvedTargetArchs = requestedArchs.length
 const config = {
   appId: 'com.coldbru.app',
   productName: 'ColdBru',
-  electronVersion: '41.2.1',
+  electronVersion: devDependencies.electron,
   electronDist: process.env.ELECTRON_DIST || undefined,
   directories: {
     buildResources: 'resources',

@@ -71,7 +71,7 @@ coldbru/
 ├── assets/                   # Logo, demo video
 ├── eslint.config.js          # Flat ESLint config
 ├── package.json              # Root workspace config
-└── .nvmrc                    # Node v22.12.0
+└── .nvmrc                    # Node version pin
 ```
 
 ### Key Upstream Dependencies
@@ -87,13 +87,13 @@ ColdBru-specific code lives in `packages/coldbru-app` and `packages/coldbru-elec
 |---|---|
 | UI framework | React 19, Redux Toolkit, styled-components, Tailwind CSS |
 | Build (web) | Rsbuild |
-| Desktop shell | Electron 41 |
+| Desktop shell | Electron 43 |
 | Desktop build | electron-builder |
 | Testing | Jest, @testing-library/react |
 | Linting | ESLint 9 (flat config), @stylistic/eslint-plugin |
 | Pre-commit | Husky + nano-staged |
 | Git operations | simple-git |
-| Node version | v22.12.0 (see `.nvmrc`) |
+| Node version | v26.13.1 (see `.nvmrc`) |
 
 ## Getting Started
 

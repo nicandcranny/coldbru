@@ -5,6 +5,37 @@ set -e
 TARGET="$1"
 shift || true
 
+# npm installs optional terminal binaries for the host by default.
+case "$TARGET" in
+  mac) terminal_platform=darwin ;;
+  win) terminal_platform=win32 ;;
+  *) terminal_platform= ;;
+esac
+
+if [ -n "$terminal_platform" ]; then
+  terminal_archs=()
+  for arg in "$@"; do
+    case "$arg" in
+      --x64|--arm64) terminal_archs+=("${arg#--}") ;;
+    esac
+  done
+  if [ "${#terminal_archs[@]}" -eq 0 ]; then
+    terminal_archs=(x64 arm64)
+  fi
+
+  terminal_version="$(node -p "require('./package-lock.json').packages['node_modules/@lydell/node-pty'].version")"
+  terminal_packages=()
+  for arch in "${terminal_archs[@]}"; do
+    terminal_package="@lydell/node-pty-${terminal_platform}-${arch}"
+    if [ ! -f "node_modules/${terminal_package}/package.json" ]; then
+      terminal_packages+=("${terminal_package}@${terminal_version}")
+    fi
+  done
+  if [ "${#terminal_packages[@]}" -gt 0 ]; then
+    npm install --no-save --legacy-peer-deps --ignore-scripts --force "${terminal_packages[@]}"
+  fi
+fi
+
 reset_dir() {
   local dir="$1"
 
